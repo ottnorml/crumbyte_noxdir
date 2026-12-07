@@ -20,15 +20,19 @@ https://github.com/user-attachments/assets/f85c6dc8-96b6-472e-bd88-fd5fbd04e81a
 
 ### Homebrew
 
+Trust only the cask you intend to install, as shown below. Alternatively, installing by the fully qualified name (e.g. `brew install --cask crumbyte/noxdir/noxdir`) trusts only that cask. See [Homebrew Tap Trust](https://docs.brew.sh/Tap-Trust).
+
 Stable release:
 ```bash
 brew tap crumbyte/noxdir
+brew trust --cask crumbyte/noxdir/noxdir
 brew install --cask noxdir
 ```
 
 Nightly release:
 ```bash
 brew tap crumbyte/noxdir
+brew trust --cask crumbyte/noxdir/noxdir-nightly
 brew uninstall --cask noxdir # If the stable version was installed previously
 brew install --cask noxdir-nightly
 ```
