@@ -87,7 +87,7 @@ archives:
 
 homebrew_casks:
   - name: noxdir
-    binary: noxdir
+    binaries: [noxdir]
     manpages:
       - man/noxdir.1
     completions:
@@ -100,9 +100,9 @@ homebrew_casks:
     skip_upload: auto
     hooks:
       post:
-        install: |
-          if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/noxdir"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/noxdir"]
           end
     repository:
       owner: crumbyte
@@ -110,7 +110,7 @@ homebrew_casks:
       branch: main
       token: "{{ .Env.GH_PAT }}"
   - name: noxdir-nightly
-    binary: noxdir
+    binaries: [noxdir]
     manpages:
       - man/noxdir.1
     completions:
@@ -123,9 +123,9 @@ homebrew_casks:
     skip_upload: '{{ not (contains .Tag "nightly") }}'
     hooks:
       post:
-        install: |
-          if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/noxdir"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/noxdir"]
           end
     repository:
       owner: crumbyte
